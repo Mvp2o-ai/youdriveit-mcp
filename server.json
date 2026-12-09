@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.youdriveit/youdriveit",
+  "title": "youdriveit",
+  "description": "Browser automation MCP in your own desktop Chrome, signed in where you already are. Hosted; OAuth.",
+  "version": "0.1.1",
+  "repository": {
+    "url": "https://github.com/Mvp2o-ai/youdriveit-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://youdriveit.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.youdriveit.ai/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://youdriveit.ai/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ]
+}
