@@ -19,9 +19,7 @@
     {
       "src": "https://youdriveit.ai/icon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": [
-        "any"
-      ]
+      "sizes": ["any"]
     }
   ]
 }
