@@ -82,4 +82,4 @@ Copying is exact: on 23 scraping jobs, 0 copy errors in 3,839 values. [How it wa
 
 ## This repository
 
-This repo describes the hosted server for MCP directories: `server.json` (the [official MCP Registry](https://registry.modelcontextprotocol.io) entry) and `glama.json`. The server and extension are not open source. Questions and issues are welcome here.
+This repo describes the hosted server for MCP directories: `server.json` (the [official MCP Registry](https://registry.modelcontextprotocol.io) entry), `glama.json`, and `plugin/`, the ChatGPT plugin package (zip its contents to upload). The server and extension are not open source. Questions and issues are welcome here.
