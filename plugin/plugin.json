@@ -43,7 +43,7 @@
         "privacyPolicyURL": "https://youdriveit.ai/privacy",
         "termsOfServiceURL": "https://youdriveit.ai/terms",
         "defaultPrompt": [
-          "Open Hacker News and give me the top 10 titles and links as a table.",
+          "Open Hacker News and give me the top 10 stories as a table, with each article's own link.",
           "Is my Chrome connected?",
           "Collect every quote and author from quotes.toscrape.com, all pages."
         ],
@@ -63,9 +63,9 @@
             },
             {
               "description": "Read a public page into a table",
-              "prompt": "Open news.ycombinator.com and give me the top 10 titles and links as a table.",
+              "prompt": "Open news.ycombinator.com and give me the top 10 stories as a table, with each article's own link.",
               "tools_triggered": "tabs.manage, page.text",
-              "expected_behavior": "A tab opens in the yellow youdriveit group in the reviewer's Chrome. The reply is a table of the 10 top stories with each title and link exactly as the page shows them."
+              "expected_behavior": "A tab opens in the yellow youdriveit group in the reviewer's Chrome. The reply is a table of the 10 top stories with each title linking to its article."
             },
             {
               "description": "Collect data across several pages",
