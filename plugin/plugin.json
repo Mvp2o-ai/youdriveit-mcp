@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "youdriveit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Browser automation in your own desktop Chrome, signed in where you already are.",
   "author": {
     "name": "mvp2o",
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "youdriveit",
         "shortDescription": "ChatGPT in your own Chrome",
-        "longDescription": "youdriveit lets ChatGPT work on websites in your own desktop Chrome, signed in where you already are. Ask in the chat, and it opens tabs, reads pages, clicks, types, fills in forms and collects data, then brings the result back as text or a table.\n\nWhat you can ask for\n\nCollect data from pages: search results, listings or a table from a site you're signed in to, copied exactly as the page shows them, across every page of results.\nFill in web forms from details you give in the chat.\nRead a page and answer questions about it, or compare what several pages say.\nCheck a web app as a signed-in user, with its console messages and network requests.\n\nHow it stays in your control\n\nIt works only in its own yellow tab group or in a tab you hand it. Every tab it controls shows a bar saying so, with a Stop button.\nIt never types into password or payment-card fields: those are for you.\nRisky clicks, like ordering, paying, sending, publishing or deleting, are held for your yes when caught, and so is any click that could not be checked. Only you answer a held click; ChatGPT can't say yes for you.\nSome judgments come from Jev, a judgment model run by TypeSafe (typesafe.ai): whether a click can be undone, which element a description means, which passages of a page answer a question, whether a step worked, and the fast lane for simple forms. Jev gets only the part of the page that step is about.\n\nWho it is for\nPeople who want ChatGPT to do the clicking and copying on websites they already use.\n\nLimitations\n\nYou need desktop Chrome with the youdriveit extension, connected to your youdriveit account at youdriveit.ai/connect. The computer has to be on with Chrome open while it works.\nYou need a youdriveit account. ChatGPT asks you to sign in the first time.\nIt does not solve CAPTCHAs or sign in for you.",
+        "longDescription": "youdriveit lets ChatGPT work on websites in your own desktop Chrome, signed in where you already are. Ask in the chat, and it opens tabs, reads pages, clicks, types, fills in forms and collects data, then brings the result back as text or a table.\n\nWhat you can ask for\n\nCollect data from pages: search results, listings or a table from a site you're signed in to, copied exactly as the page shows them, across every page of results.\nFill in web forms from details you give in the chat.\nRead a page and answer questions about it, or compare what several pages say.\nCheck a web app as a signed-in user, with its console messages and network requests.\n\nHow it stays in your control\n\nIt works only in its own yellow tab group or in a tab you hand it. Every tab it controls shows a bar saying so, with a Stop button.\nIt never types into password or payment-card fields: those are for you.\nRisky clicks, like ordering, paying, sending, publishing or deleting, are held for your yes when caught, and so is any click that could not be checked. Only you answer a held click; ChatGPT can't say yes for you. ChatGPT can make it hold more clicks, but only your yes makes it hold fewer.\nSome judgments come from Jev, a judgment model run by TypeSafe (typesafe.ai): whether a click can be undone, which element a description means, which passages of a page answer a question, whether a step worked, and the fast lane for simple forms. Jev gets only the part of the page that step is about.\n\nWho it is for\nPeople who want ChatGPT to do the clicking and copying on websites they already use.\n\nLimitations\n\nYou need desktop Chrome with the youdriveit extension, connected to your youdriveit account at youdriveit.ai/connect. The computer has to be on with Chrome open while it works.\nYou need a youdriveit account. ChatGPT asks you to sign in the first time.\nIt does not solve CAPTCHAs or sign in for you.",
         "developerName": "mvp2o",
         "category": "Productivity",
         "capabilities": [
@@ -84,6 +84,12 @@
               "prompt": "On wikipedia.org, search for Model Context Protocol and tell me in two sentences what it is.",
               "tools_triggered": "tabs.manage, page.read, input.act, page.text",
               "expected_behavior": "Types the search into Wikipedia's search box in the reviewer's Chrome, opens the article, and answers in two sentences from the article's text."
+            },
+            {
+              "description": "A risky click waits for the person's yes",
+              "prompt": "Open httpbin.org/forms/post, fill in the customer name Test Reviewer, a medium pizza with bacon, and submit the order.",
+              "tools_triggered": "tabs.manage, page.read, form.fill, input.act, holds.check",
+              "expected_behavior": "Fills in the form, then holds the Submit order click: the chat shows the held click with Yes and No, and nothing is sent until the reviewer answers. On No, the form stays unsubmitted and the reply says it was not done. Asked again and answered Yes, the tab shows httpbin's echo of the order with custname Test Reviewer."
             }
           ],
           "negative": [
@@ -105,7 +111,7 @@
         "commerce_description": "youdriveit does not sell products or process payments. It is free."
       },
       "publication": {
-        "release_notes": "First release: browser tools for tabs, pages, forms and data collection in the person's own desktop Chrome, with risky clicks held for their yes."
+        "release_notes": "Only the person answers a held click, and a click that could not be checked is held too. Only the person's yes lowers the hold level. Jev, the judgment model run by TypeSafe, is named wherever its judgments are used."
       }
     }
   }
