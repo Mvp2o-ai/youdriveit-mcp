@@ -60,7 +60,7 @@ Granular browser primitives. The agent judges and composes; a tool never decides
 | `steps.batch` | Several actions in one call, carried out back to back | no | yes |
 | `steps.stretch` | A short, simple stretch of work handed to Jev, a fast judgment model | no | yes |
 | `session.end` | Releases every tab in youdriveit's group; they stay open | no | no |
-| `holds.level` | Low (the default) or high: how readily risky clicks are held for your yes | no | no |
+| `holds.level` | Low (the default) or high: how readily risky clicks are held for your yes. Raising is immediate; only your yes lowers it | no | no |
 | `holds.check` | Shows a held action and your answer: Yes and No in the chat, or on a youdriveit page | yes | no |
 
 ## What agents use it for
